@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple CAPTCHA Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>CAPTCHA Generator</h1>
+    <div class="captcha-box">
+      <canvas id="captchaCanvas" width="220" height="80"></canvas>
+      <button id="refreshBtn" type="button">Refresh</button>
+    </div>
+    <label for="captchaInput">Type the characters shown above:</label>
+    <input id="captchaInput" type="text" autocomplete="off" maxlength="6" />
+    <button id="verifyBtn" type="button">Verify</button>
+    <p id="message" class="message"></p>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
