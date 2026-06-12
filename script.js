@@ -1,3 +1,4 @@
+// Récupère les éléments HTML utilisés
 const canvas = document.getElementById('captchaCanvas');
 const ctx = canvas.getContext('2d');
 const refreshBtn = document.getElementById('refreshBtn');
@@ -5,14 +6,19 @@ const verifyBtn = document.getElementById('verifyBtn');
 const captchaInput = document.getElementById('captchaInput');
 const message = document.getElementById('message');
 
+// Stocke le CAPTCHA correct actuel
+
 let currentCaptcha = '';
 
+// Caractères autorisés pour le CAPTCHA
 const characters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
+// Retourne un nombre aléatoire entre min et max
 function randomInt(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
+// Dessine l’image du CAPTCHA sur le canvas
 function drawCaptcha(text) {
   const width = canvas.width;
   const height = canvas.height;
@@ -51,22 +57,26 @@ function drawCaptcha(text) {
   });
 }
 
+// Crée un nouveau CAPTCHA aléatoire de 6 caractères
 function generateCaptcha() {
   currentCaptcha = Array.from({ length: 6 }, () => characters[randomInt(0, characters.length - 1)]).join('');
   drawCaptcha(currentCaptcha);
 }
 
+// Affiche un message sous la zone de saisie
 function showMessage(text, type) {
   message.textContent = text;
   message.className = `message ${type}`;
 }
 
+// Bouton Refresh : vide le champ et génère un nouveau CAPTCHA
 refreshBtn.addEventListener('click', () => {
   captchaInput.value = '';
   showMessage('', '');
   generateCaptcha();
 });
 
+// Bouton Verify : vérifie si le texte saisi correspond au CAPTCHA
 verifyBtn.addEventListener('click', () => {
   const typed = captchaInput.value.trim().toUpperCase();
   if (!typed) {
@@ -81,4 +91,5 @@ verifyBtn.addEventListener('click', () => {
   }
 });
 
+// Génère le premier CAPTCHA au chargement de la page
 generateCaptcha();
